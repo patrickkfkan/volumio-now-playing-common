@@ -6,6 +6,9 @@ export type NowPlayingScreenInfoViewLayout = {
   preferBiggerAlbumArt?: boolean;
 };
 
+// 'original': the icon as drawn; 'mono': one colour (`...MonoColor`).
+export type FormatIconStyle = 'original' | 'mono';
+
 export interface NowPlayingScreenSettings {
   // Track info: visibility
   trackInfoVisibility?: 'default' | 'custom';
@@ -13,6 +16,8 @@ export interface NowPlayingScreenSettings {
   artistVisibility?: boolean;
   albumVisibility?: boolean;
   mediaInfoVisibility?: boolean;
+  formatIconVisibility?: boolean;
+  formatResolutionVisibility?: boolean;
 
   // Track info: font styles
   fontStyles?: 'default' | 'custom';
@@ -20,6 +25,7 @@ export interface NowPlayingScreenSettings {
   artistFontStyle?: string;
   albumFontStyle?: string;
   mediaInfoFontStyle?: string;
+  formatResolutionFontStyle?: string;
   seekTimeFontStyle?: string;
   metadataFontStyle?: string;
 
@@ -29,6 +35,7 @@ export interface NowPlayingScreenSettings {
   artistFontSize?: string;
   albumFontSize?: string;
   mediaInfoFontSize?: string;
+  formatResolutionFontSize?: string;
   seekTimeFontSize?: string;
   metadataFontSize?: string;
   syncedLyricsCurrentLineFontSize?: string;
@@ -39,6 +46,7 @@ export interface NowPlayingScreenSettings {
   artistFontColor?: string;
   albumFontColor?: string;
   mediaInfoFontColor?: string;
+  formatResolutionFontColor?: string;
   seekTimeFontColor?: string;
   metadataFontColor?: string;
   syncedLyricsColor?: string;
@@ -50,6 +58,7 @@ export interface NowPlayingScreenSettings {
   artistMargin?: string;
   albumMargin?: string;
   mediaInfoMargin?: string;
+  formatResolutionMargin?: string;
 
   // Track info: text alignment
   textAlignmentH?: 'left' | 'center' | 'right';
@@ -68,9 +77,17 @@ export interface NowPlayingScreenSettings {
   trackInfoArtistOrder?: string;
   trackInfoAlbumOrder?: string;
   trackInfoMediaInfoOrder?: string;
+  trackInfoFormatIconOrder?: string;
+  trackInfoFormatResolutionOrder?: string;
 
   // Track info: marquee title
   trackInfoMarqueeTitle?: boolean;
+
+  // Track info: format icon shown on its own (see `formatIconVisibility`)
+  formatIconStyle?: FormatIconStyle;
+  formatIconMonoColor?: string;
+  formatIconSize?: string;
+  formatIconMargin?: string;
 
   // Widgets: colors
   widgetColors?: 'default' | 'custom';
@@ -202,6 +219,29 @@ export interface NowPlayingScreenSettings {
     margin?: string;
   };
 
+  // Dock component: format icon on its own
+  dockedFormatIcon?: {
+    enabled?: boolean;
+    placement?: DockComponentPlacement;
+    iconStyle?: FormatIconStyle;
+    iconMonoColor?: string;
+    iconSize?: string;
+    displayOrder?: string;
+    margin?: string;
+  };
+
+  // Dock component: format resolution (sample rate, bit depth...) on its own
+  dockedFormatResolution?: {
+    enabled?: boolean;
+    placement?: DockComponentPlacement;
+    fontSettings?: 'default' | 'custom';
+    fontStyle?: string;
+    fontSize?: string;
+    fontColor?: string;
+    displayOrder?: string;
+    margin?: string;
+  };
+
   // Info view layout settings
   infoViewLayout?: NowPlayingScreenInfoViewLayout;
 }
@@ -213,6 +253,8 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
   artistVisibility: true,
   albumVisibility: true,
   mediaInfoVisibility: true,
+  formatIconVisibility: false,
+  formatResolutionVisibility: false,
 
   // Track info: font styles
   fontStyles: 'default',
@@ -220,6 +262,7 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
   artistFontStyle: '',
   albumFontStyle: '',
   mediaInfoFontStyle: '',
+  formatResolutionFontStyle: '',
   seekTimeFontStyle: '',
   metadataFontStyle: '',
 
@@ -229,6 +272,7 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
   artistFontSize: '',
   albumFontSize: '',
   mediaInfoFontSize: '',
+  formatResolutionFontSize: '',
   seekTimeFontSize: '',
   metadataFontSize: '',
   syncedLyricsCurrentLineFontSize: '',
@@ -239,6 +283,7 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
   artistFontColor: '#CCCCCC',
   albumFontColor: '#CCCCCC',
   mediaInfoFontColor: '#CCCCCC',
+  formatResolutionFontColor: '#CCCCCC',
   seekTimeFontColor: '#CCCCCC',
   metadataFontColor: '#CCCCCC',
   syncedLyricsColor: '#777777',
@@ -250,6 +295,7 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
   artistMargin: '',
   albumMargin: '',
   mediaInfoMargin: '',
+  formatResolutionMargin: '',
 
   // Track info: text alignment
   textAlignmentH: 'left',
@@ -268,9 +314,17 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
   trackInfoArtistOrder: '',
   trackInfoAlbumOrder: '',
   trackInfoMediaInfoOrder: '',
+  trackInfoFormatIconOrder: '',
+  trackInfoFormatResolutionOrder: '',
 
   // Track info: marquee title
   trackInfoMarqueeTitle: false,
+
+  // Track info: format icon shown on its own
+  formatIconStyle: 'original',
+  formatIconMonoColor: '#CCCCCC',
+  formatIconSize: '',
+  formatIconMargin: '',
 
   // Widgets: colors
   widgetColors: 'default',
@@ -394,6 +448,29 @@ export const DefaultNowPlayingScreenSettings: CommonSettingsOf<NowPlayingScreenS
     enabled: false,
     placement: 'top-left',
     fontSettings: 'default',
+    fontSize: '',
+    fontColor: '#CCCCCC',
+    displayOrder: '',
+    margin: ''
+  },
+
+  // Dock component: format icon on its own
+  dockedFormatIcon: {
+    enabled: false,
+    placement: 'top-left',
+    iconStyle: 'original',
+    iconMonoColor: '#CCCCCC',
+    iconSize: '',
+    displayOrder: '',
+    margin: ''
+  },
+
+  // Dock component: format resolution on its own
+  dockedFormatResolution: {
+    enabled: false,
+    placement: 'top-left',
+    fontSettings: 'default',
+    fontStyle: '',
     fontSize: '',
     fontColor: '#CCCCCC',
     displayOrder: '',

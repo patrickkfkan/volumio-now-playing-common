@@ -4,17 +4,21 @@ export type NowPlayingScreenInfoViewLayout = {
     layout?: 'standard' | 'big-art' | 'ultra-wide';
     preferBiggerAlbumArt?: boolean;
 };
+export type FormatIconStyle = 'original' | 'mono';
 export interface NowPlayingScreenSettings {
     trackInfoVisibility?: 'default' | 'custom';
     titleVisibility?: boolean;
     artistVisibility?: boolean;
     albumVisibility?: boolean;
     mediaInfoVisibility?: boolean;
+    formatIconVisibility?: boolean;
+    formatResolutionVisibility?: boolean;
     fontStyles?: 'default' | 'custom';
     titleFontStyle?: string;
     artistFontStyle?: string;
     albumFontStyle?: string;
     mediaInfoFontStyle?: string;
+    formatResolutionFontStyle?: string;
     seekTimeFontStyle?: string;
     metadataFontStyle?: string;
     fontSizes?: 'auto' | 'custom';
@@ -22,6 +26,7 @@ export interface NowPlayingScreenSettings {
     artistFontSize?: string;
     albumFontSize?: string;
     mediaInfoFontSize?: string;
+    formatResolutionFontSize?: string;
     seekTimeFontSize?: string;
     metadataFontSize?: string;
     syncedLyricsCurrentLineFontSize?: string;
@@ -30,6 +35,7 @@ export interface NowPlayingScreenSettings {
     artistFontColor?: string;
     albumFontColor?: string;
     mediaInfoFontColor?: string;
+    formatResolutionFontColor?: string;
     seekTimeFontColor?: string;
     metadataFontColor?: string;
     syncedLyricsColor?: string;
@@ -39,6 +45,7 @@ export interface NowPlayingScreenSettings {
     artistMargin?: string;
     albumMargin?: string;
     mediaInfoMargin?: string;
+    formatResolutionMargin?: string;
     textAlignmentH?: 'left' | 'center' | 'right';
     textAlignmentV?: 'flex-start' | 'center' | 'flex-end' | 'space-between';
     textAlignmentLyrics?: 'left' | 'center' | 'right';
@@ -51,7 +58,13 @@ export interface NowPlayingScreenSettings {
     trackInfoArtistOrder?: string;
     trackInfoAlbumOrder?: string;
     trackInfoMediaInfoOrder?: string;
+    trackInfoFormatIconOrder?: string;
+    trackInfoFormatResolutionOrder?: string;
     trackInfoMarqueeTitle?: boolean;
+    formatIconStyle?: FormatIconStyle;
+    formatIconMonoColor?: string;
+    formatIconSize?: string;
+    formatIconMargin?: string;
     widgetColors?: 'default' | 'custom';
     widgetPrimaryColor?: string;
     widgetHighlightColor?: string;
@@ -148,6 +161,25 @@ export interface NowPlayingScreenSettings {
         enabled?: boolean;
         placement?: DockComponentPlacement;
         fontSettings?: 'default' | 'custom';
+        fontSize?: string;
+        fontColor?: string;
+        displayOrder?: string;
+        margin?: string;
+    };
+    dockedFormatIcon?: {
+        enabled?: boolean;
+        placement?: DockComponentPlacement;
+        iconStyle?: FormatIconStyle;
+        iconMonoColor?: string;
+        iconSize?: string;
+        displayOrder?: string;
+        margin?: string;
+    };
+    dockedFormatResolution?: {
+        enabled?: boolean;
+        placement?: DockComponentPlacement;
+        fontSettings?: 'default' | 'custom';
+        fontStyle?: string;
         fontSize?: string;
         fontColor?: string;
         displayOrder?: string;

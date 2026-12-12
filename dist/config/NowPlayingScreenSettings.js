@@ -8,12 +8,15 @@ exports.DefaultNowPlayingScreenSettings = {
     artistVisibility: true,
     albumVisibility: true,
     mediaInfoVisibility: true,
+    formatIconVisibility: false,
+    formatResolutionVisibility: false,
     // Track info: font styles
     fontStyles: 'default',
     titleFontStyle: '',
     artistFontStyle: '',
     albumFontStyle: '',
     mediaInfoFontStyle: '',
+    formatResolutionFontStyle: '',
     seekTimeFontStyle: '',
     metadataFontStyle: '',
     // Track info: font sizes
@@ -22,6 +25,7 @@ exports.DefaultNowPlayingScreenSettings = {
     artistFontSize: '',
     albumFontSize: '',
     mediaInfoFontSize: '',
+    formatResolutionFontSize: '',
     seekTimeFontSize: '',
     metadataFontSize: '',
     syncedLyricsCurrentLineFontSize: '',
@@ -31,6 +35,7 @@ exports.DefaultNowPlayingScreenSettings = {
     artistFontColor: '#CCCCCC',
     albumFontColor: '#CCCCCC',
     mediaInfoFontColor: '#CCCCCC',
+    formatResolutionFontColor: '#CCCCCC',
     seekTimeFontColor: '#CCCCCC',
     metadataFontColor: '#CCCCCC',
     syncedLyricsColor: '#777777',
@@ -41,6 +46,7 @@ exports.DefaultNowPlayingScreenSettings = {
     artistMargin: '',
     albumMargin: '',
     mediaInfoMargin: '',
+    formatResolutionMargin: '',
     // Track info: text alignment
     textAlignmentH: 'left',
     textAlignmentV: 'flex-start',
@@ -56,8 +62,15 @@ exports.DefaultNowPlayingScreenSettings = {
     trackInfoArtistOrder: '',
     trackInfoAlbumOrder: '',
     trackInfoMediaInfoOrder: '',
+    trackInfoFormatIconOrder: '',
+    trackInfoFormatResolutionOrder: '',
     // Track info: marquee title
     trackInfoMarqueeTitle: false,
+    // Track info: format icon shown on its own
+    formatIconStyle: 'original',
+    formatIconMonoColor: '#CCCCCC',
+    formatIconSize: '',
+    formatIconMargin: '',
     // Widgets: colors
     widgetColors: 'default',
     widgetPrimaryColor: '#CCCCCC',
@@ -167,6 +180,27 @@ exports.DefaultNowPlayingScreenSettings = {
         enabled: false,
         placement: 'top-left',
         fontSettings: 'default',
+        fontSize: '',
+        fontColor: '#CCCCCC',
+        displayOrder: '',
+        margin: ''
+    },
+    // Dock component: format icon on its own
+    dockedFormatIcon: {
+        enabled: false,
+        placement: 'top-left',
+        iconStyle: 'original',
+        iconMonoColor: '#CCCCCC',
+        iconSize: '',
+        displayOrder: '',
+        margin: ''
+    },
+    // Dock component: format resolution on its own
+    dockedFormatResolution: {
+        enabled: false,
+        placement: 'top-left',
+        fontSettings: 'default',
+        fontStyle: '',
         fontSize: '',
         fontColor: '#CCCCCC',
         displayOrder: '',
